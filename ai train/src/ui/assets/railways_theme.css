@@ -337,6 +337,8 @@ body {
   background-color: #ffffff !important;
   color: #000000 !important;
   border-color: var(--card-border) !important;
+  border-radius: 4px !important;
+  min-height: 38px !important;
 }
 .dark-dropdown .Select-value-label,
 .dark-dropdown .Select--single > .Select-control .Select-value,
@@ -347,19 +349,42 @@ body {
 .dark-dropdown .Select-menu-outer {
   background-color: #ffffff !important;
   border: 1px solid var(--card-border) !important;
-  z-index: 9999 !important;
+  border-radius: 0 0 4px 4px !important;
+  z-index: 999999 !important;
+  max-height: 200px !important;
+  overflow-y: auto !important;
+  position: absolute !important;
+  width: 100% !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
 }
+
+.dark-dropdown .Select-menu {
+  max-height: 200px !important;
+  overflow-y: auto !important;
+}
+
 .dark-dropdown .Select-option {
   background-color: #ffffff !important;
   color: #000000 !important;
+  padding: 8px 12px !important;
+  cursor: pointer !important;
+  border-bottom: 1px solid #f0f0f0 !important;
+}
+
+.dark-dropdown .Select-option:last-child {
+  border-bottom: none !important;
 }
 
 .dark-dropdown .Select-option.is-focused,
 .dark-dropdown .Select-option:hover {
   background-color: #f8f9fa !important;
+  color: #000000 !important;
 }
+
 .dark-dropdown .Select-option.is-selected {
   background-color: #e3f2fd !important;
+  color: #000000 !important;
+  font-weight: 600 !important;
 }
 
 /* Force override for all dropdown elements */
@@ -371,6 +396,101 @@ body {
 .dark-dropdown .Select-menu-outer * {
   background-color: #ffffff !important;
   color: #000000 !important;
+}
+
+/* Fix dropdown positioning and prevent clipping */
+.dark-dropdown {
+  position: relative !important;
+  z-index: 100000 !important;
+}
+
+.dark-dropdown .Select {
+  position: relative !important;
+  z-index: 1000 !important;
+}
+
+.dark-dropdown .Select.is-open {
+  z-index: 999999 !important;
+}
+
+.dark-dropdown .Select.is-open .Select-menu-outer {
+  z-index: 999999 !important;
+}
+
+/* Ensure dropdown menu is not clipped by parent containers */
+.card,
+.card-header,
+.card-body,
+.tab-content,
+.tab-pane,
+.container,
+.container-fluid,
+.row,
+.col,
+[class^='col-'],
+[class*=' col-'],
+.dbc,
+.dbc-container,
+.dbc-row,
+.dbc-col {
+  overflow: visible !important;
+}
+
+/* Ensure dropdowns appear above all other elements */
+.dark-dropdown .Select-menu-outer,
+.Select-menu-outer {
+  z-index: 99999 !important;
+}
+
+/* Override any conflicting z-index values */
+.dark-dropdown .Select.is-open .Select-menu-outer {
+  z-index: 99999 !important;
+}
+
+/* Improve dropdown open state visuals */
+.dark-dropdown .Select.is-open > .Select-control {
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  border-bottom-color: transparent !important;
+}
+
+/* Generic fallback for any dropdown without the dark-dropdown class */
+.Select-menu-outer {
+  z-index: 999999 !important;
+  max-height: 200px !important;
+  overflow-y: auto !important;
+  position: absolute !important;
+  width: 100% !important;
+}
+
+/* Fix for Dash dropdowns specifically */
+.Select {
+  position: relative !important;
+}
+
+.Select-menu-outer {
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 999999 !important;
+}
+
+/* Prevent stacking context issues that can bury dropdowns */
+.card, .card * {
+  transform: none !important;
+  filter: none !important;
+}
+
+/* Utility class in case specific containers need force stacking */
+.z-top {
+  position: relative !important;
+  z-index: 1000000 !important;
+}
+
+/* Controller dropdown: increase menu height to show more items */
+#controller-select .Select-menu-outer {
+  max-height: 420px !important;
 }
 
 /* Responsive Design */

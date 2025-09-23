@@ -1,6 +1,6 @@
 # Indian Railways Intelligent Traffic Management System
 
-An AI-powered decision support system for optimizing train movements, precedence decisions, and resource allocation in Indian Railways network.
+An AI-powered decision support system for optimizing train movements, precedence decisions, and resource allocation in the Indian Railways network.
 
 ## Features
 

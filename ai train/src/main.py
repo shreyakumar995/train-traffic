@@ -12,7 +12,6 @@ import uvicorn
 from contextlib import asynccontextmanager
 
 from .api.railway_api import app
-from .ui.dashboard import RailwayDashboard
 from .decision_support.decision_engine import DecisionEngine
 from .monitoring.performance_monitor import performance_monitor
 from .monitoring.audit_system import audit_logger
@@ -130,6 +129,13 @@ class RailwaySystem:
     def start_dashboard(self, port: int = 8050):
         """Start the web dashboard."""
         logger.info(f"Starting web dashboard on port {port}")
+        try:
+            # Lazy import to avoid hard dependency when running API-only mode
+            from .ui.dashboard import RailwayDashboard  # type: ignore
+        except Exception as import_error:
+            logger.error(f"Failed to import dashboard module: {import_error}")
+            raise
+
         self.dashboard = RailwayDashboard()
         self.dashboard.run(debug=False, port=port)
 

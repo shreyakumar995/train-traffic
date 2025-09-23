@@ -19,6 +19,12 @@ from ..models.railway_models import (
 from ..optimization.optimizer import RailwayOptimizer
 from ..decision_support.decision_engine import DecisionEngine, DecisionRecommendation
 from ..simulation.scenario_engine import ScenarioEngine
+from ..models.temp_db import (
+    init_db,
+    fetch_health_logs,
+    fetch_error_logs,
+    fetch_resource_utilization,
+)
 
 
 # Request/Response models
@@ -71,6 +77,9 @@ security = HTTPBearer()
 optimizer = RailwayOptimizer()
 decision_engine = DecisionEngine()
 scenario_engine = ScenarioEngine()
+
+# Initialize temporary SQLite database (creates file and seeds demo data)
+init_db(seed=True)
 
 # In-memory storage for demo (use proper database in production)
 trains_db: Dict[str, Train] = {}
@@ -415,6 +424,24 @@ async def health_check():
             "database": "operational"
         }
     }
+
+
+@app.get("/api/v1/system/health-logs")
+async def api_health_logs(limit: int = 20, token: str = Depends(verify_token)):
+    """Return recent system health logs from the temporary database."""
+    return {"items": fetch_health_logs(limit)}
+
+
+@app.get("/api/v1/system/error-logs")
+async def api_error_logs(limit: int = 50, token: str = Depends(verify_token)):
+    """Return recent error logs from the temporary database."""
+    return {"items": fetch_error_logs(limit)}
+
+
+@app.get("/api/v1/system/resource-utilization")
+async def api_resource_utilization(limit: int = 50, token: str = Depends(verify_token)):
+    """Return recent resource utilization entries from the temporary database."""
+    return {"items": fetch_resource_utilization(limit)}
 
 
 # Background Tasks

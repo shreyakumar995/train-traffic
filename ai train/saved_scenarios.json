@@ -1,0 +1,90 @@
+[
+  {
+    "id": "scenario_1_1758126170",
+    "name": "Track Closure - 2025-09-17 21:52",
+    "type": "track_closure",
+    "duration": 6,
+    "created_at": "2025-09-17 21:52:50",
+    "created_timestamp": 1758126170.653248
+  },
+  {
+    "id": "scenario_2_1758126461",
+    "name": "Delay Cascade - 2025-09-17 21:57",
+    "type": "delay_cascade",
+    "duration": 6,
+    "created_at": "2025-09-17 21:57:41",
+    "created_timestamp": 1758126461.255131
+  },
+  {
+    "id": "scenario_3_1758126624",
+    "name": "Weather Impact - 2025-09-17 22:00",
+    "type": "weather_impact",
+    "duration": 6,
+    "created_at": "2025-09-17 22:00:24",
+    "created_timestamp": 1758126624.800631
+  },
+  {
+    "id": "scenario_4_1758655466",
+    "name": "Weather Impact - 2025-09-24 00:54",
+    "type": "weather_impact",
+    "duration": 6,
+    "created_at": "2025-09-24 00:54:26",
+    "created_timestamp": 1758655466.502923
+  },
+  {
+    "id": "scenario_5_1758655468",
+    "name": "Weather Impact - 2025-09-24 00:54",
+    "type": "weather_impact",
+    "duration": 6,
+    "created_at": "2025-09-24 00:54:28",
+    "created_timestamp": 1758655468.977234
+  },
+  {
+    "id": "scenario_6_1758655469",
+    "name": "Weather Impact - 2025-09-24 00:54",
+    "type": "weather_impact",
+    "duration": 6,
+    "created_at": "2025-09-24 00:54:29",
+    "created_timestamp": 1758655469.141889
+  },
+  {
+    "id": "scenario_7_1758655469",
+    "name": "Weather Impact - 2025-09-24 00:54",
+    "type": "weather_impact",
+    "duration": 6,
+    "created_at": "2025-09-24 00:54:29",
+    "created_timestamp": 1758655469.28346
+  },
+  {
+    "id": "scenario_8_1758655469",
+    "name": "Weather Impact - 2025-09-24 00:54",
+    "type": "weather_impact",
+    "duration": 6,
+    "created_at": "2025-09-24 00:54:29",
+    "created_timestamp": 1758655469.410275
+  },
+  {
+    "id": "scenario_9_1758655469",
+    "name": "Weather Impact - 2025-09-24 00:54",
+    "type": "weather_impact",
+    "duration": 6,
+    "created_at": "2025-09-24 00:54:29",
+    "created_timestamp": 1758655469.549217
+  },
+  {
+    "id": "scenario_10_1758655469",
+    "name": "Weather Impact - 2025-09-24 00:54",
+    "type": "weather_impact",
+    "duration": 6,
+    "created_at": "2025-09-24 00:54:29",
+    "created_timestamp": 1758655469.762219
+  },
+  {
+    "id": "scenario_11_1758655472",
+    "name": "Weather Impact - 2025-09-24 00:54",
+    "type": "weather_impact",
+    "duration": 6,
+    "created_at": "2025-09-24 00:54:32",
+    "created_timestamp": 1758655472.493797
+  }
+]
